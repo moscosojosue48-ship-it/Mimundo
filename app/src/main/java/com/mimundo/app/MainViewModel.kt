@@ -11,7 +11,3 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
-private val db = AppDatabase.getDatabase(application)
-private val mundoDao = db.mundoDao()
-
-}
