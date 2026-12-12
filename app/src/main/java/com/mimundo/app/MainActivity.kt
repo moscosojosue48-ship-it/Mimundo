@@ -30,14 +30,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
-private val viewModel: MainViewModel by viewModels()
+    private val viewModel: MainViewModel by viewModels()
 
-}
-
-@Composable
-fun PantallaMundos(viewModel: MainViewModel) {
-val mundos by viewModel.mundos.collectAsState()
-var mostrarDialogo by remember { mutableStateOf(false) }
-var nombreNuevo by remember { mutableStateOf("") }
-
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    PantallaMundos(viewModel)
+                }
+            }
+        }
+    }
 }
