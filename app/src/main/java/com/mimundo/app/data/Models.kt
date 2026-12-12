@@ -26,7 +26,7 @@ data class Personaje(
     val nombre: String,
     val personalidad: String,
     val objetivoPrincipal: String = "",
-    val miedoSecrerto: String = "",
+    val miedoSecreto: String = "",
     val estiloHabla: String = "",
     val relaciones: String = "",
     val trasfondo: String = "",
