@@ -43,3 +43,54 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+@Composable
+fun PantallaMundos(viewModel: MainViewModel) {
+    val mundos by viewModel.mundos.collectAsState()
+    var mostrarDialogo by remember { mutableStateOf(false) }
+    var nombreNuevo by remember { mutableStateOf("") }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Button(onClick = { mostrarDialogo = true }) {
+            Text("Crear Nuevo Mundo")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        LazyColumn {
+            items(mundos) { mundo ->
+                Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    Text(mundo.nombre, modifier = Modifier.padding(16.dp))
+                }
+            }
+        }
+    }
+
+    if (mostrarDialogo) {
+        AlertDialog(
+            onDismissRequest = { mostrarDialogo = false },
+            title = { Text("Nuevo Mundo") },
+            text = {
+                OutlinedTextField(
+                    value = nombreNuevo,
+                    onValueChange = { nombreNuevo = it },
+                    label = { Text("Nombre del mundo") }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (nombreNuevo.isNotBlank()) {
+                        viewModel.crearMundo(nombreNuevo)
+                        nombreNuevo = ""
+                        mostrarDialogo = false
+                    }
+                }) {
+                    Text("Crear")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDialogo = false }) {
+                    Text("Cancelar")
+                }
+            }
+        )
+    }
+}
