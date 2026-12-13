@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">MiMundo</string>
+    <string name="nav_mundos">Mis Mundos</string>
+    <string name="nav_export_import">Exportar / Importar</string>
+    <string name="export_titulo">Copia de seguridad</string>
+    <string name="export_descripcion">Guarda todos tus datos en un archivo JSON</string>
+    <string name="export_boton">Exportar a JSON</string>
+    <string name="import_boton">Importar desde JSON</string>
+    <string name="export_ok">Datos exportados correctamente</string>
+    <string name="import_ok">Datos importados correctamente</string>
+    <string name="import_con_huerfanos">Importación con advertencias</string>
+    <string name="seguridad_nota">El archivo exportado NO incluye tu clave API</string>
+    <string name="error_exportar">Error al exportar</string>
+    <string name="error_importar">Error al importar</string>
+    <string name="error_archivo">No se pudo leer o escribir el archivo</string>
 </resources>
