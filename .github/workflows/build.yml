@@ -42,7 +42,6 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug
 
-      # ---------- TESTS INSTRUMENTADOS ----------
       - name: Run instrumented tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -55,10 +54,8 @@ jobs:
       - name: Check test reports exist
         if: always()
         run: |
-          echo "== reports =="
-          ls -la app/build/reports/androidTests/connected/ || echo "(sin reports/connected)"
-          echo "== outputs =="
-          ls -la app/build/outputs/androidTest-results/connected/ || echo "(sin outputs/connected)"
+          ls -la app/build/reports/androidTests/connected/ || echo "(sin reports)"
+          ls -la app/build/outputs/androidTest-results/connected/ || echo "(sin outputs)"
 
       - name: Upload test reports
         if: always()
@@ -70,8 +67,7 @@ jobs:
             app/build/outputs/androidTest-results/
           if-no-files-found: warn
 
-      # ---------- RELEASE FIRMADA ----------
-      # Solo en push a main o dispatch manual con release=true.
+      # La rama principal genera Release; las ramas de módulo solo validan Debug/tests.
       - name: Validate signing secrets
         if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.release)
         env:
